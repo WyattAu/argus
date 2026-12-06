@@ -3,8 +3,8 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use typed_eventbus::{EventBus, EventEnvelope};
 use tokio::time::MissedTickBehavior;
+use typed_eventbus::{EventBus, EventEnvelope};
 use ws_kit::hub::BroadcastHub;
 
 use crate::state::{write_tolerant, AppState};
@@ -39,8 +39,8 @@ pub async fn bridge_bus(state: Arc<AppState>) {
             if let Event::Observation(observation) = &envelope.payload {
                 st.push_observation(observation.clone());
                 st.ingest_observation(observation);
-                for alert in
-                    lock_engine(&st.alerts_engine).evaluate_observation(observation, feedkit::now_ms())
+                for alert in lock_engine(&st.alerts_engine)
+                    .evaluate_observation(observation, feedkit::now_ms())
                 {
                     dispatch_alert(&st, alert);
                 }
@@ -57,8 +57,7 @@ pub async fn bridge_bus(state: Arc<AppState>) {
             if let Event::Quote(quote) = &envelope.payload {
                 st.upsert_quote(quote.clone());
                 write_tolerant(&st.ontology).ingest_quote(quote);
-                for alert in
-                    lock_engine(&st.alerts_engine).evaluate_quote(quote, feedkit::now_ms())
+                for alert in lock_engine(&st.alerts_engine).evaluate_quote(quote, feedkit::now_ms())
                 {
                     dispatch_alert(&st, alert);
                 }
@@ -127,4 +126,3 @@ async fn publish(bus: &EventBus<Event>, topic: &str, event: Event) {
         tracing::warn!(topic, %error, "bus publish failed");
     }
 }
-

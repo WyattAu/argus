@@ -178,7 +178,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 respond(&mut stdout, id, &json!({"tools": catalog}));
             }
             ("tools/call", false) => {
-                let result = runtime.block_on(call_tool(&args.url, &args.role, &client, message.get("params")));
+                let result = runtime.block_on(call_tool(
+                    &args.url,
+                    &args.role,
+                    &client,
+                    message.get("params"),
+                ));
                 let payload = match result {
                     Ok(text) => json!({
                         "content": [{"type": "text", "text": text}],
@@ -211,20 +216,30 @@ fn respond(stdout: &mut std::io::Stdout, id: Option<Value>, result: &Value) {
         "id": id.unwrap_or(Value::Null),
         "result": result,
     });
-    let Ok(line) = serde_json::to_string(&message) else { return };
+    let Ok(line) = serde_json::to_string(&message) else {
+        return;
+    };
     let _ = writeln!(stdout, "{line}");
     let _ = stdout.flush();
 }
 
 #[allow(clippy::needless_pass_by_value)] // JSON-RPC params are optional by protocol
-async fn call_tool(url: &str, role: &str, client: &fetch_kit::Client, params: Option<&Value>) -> Result<String, String> {
+async fn call_tool(
+    url: &str,
+    role: &str,
+    client: &fetch_kit::Client,
+    params: Option<&Value>,
+) -> Result<String, String> {
     let params = params.cloned().unwrap_or_else(|| json!({}));
     let name = params
         .get("name")
         .and_then(Value::as_str)
         .ok_or_else(|| "missing tool name".to_string())?
         .to_string();
-    let arguments = params.get("arguments").cloned().unwrap_or_else(|| json!({}));
+    let arguments = params
+        .get("arguments")
+        .cloned()
+        .unwrap_or_else(|| json!({}));
     let tool = tools()
         .into_iter()
         .find(|tool| tool.name == name)

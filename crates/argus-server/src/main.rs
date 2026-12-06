@@ -20,7 +20,6 @@ use clap::Parser;
 use feedkit::{EonetSource, FirmsSource, NewsSource, NvdSource, SimMarket, SwpcSource, UsgsSource};
 use healthkit::HealthStatus;
 use mdkit::AlpacaQuotes;
-use tokio::signal::unix::{signal, SignalKind};
 
 use crate::config::ArgusConfig;
 use crate::state::AppState;
@@ -73,7 +72,10 @@ async fn serve(cfg: config::ArgusConfig) -> Result<(), Box<dyn std::error::Error
     if let Some(snapshot) = backoffice::load_snapshot(&books_path)? {
         match backoffice::reload(&snapshot) {
             Ok(ledger) => {
-                *state.books.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = ledger;
+                *state
+                    .books
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner) = ledger;
                 tracing::info!(path = %books_path.display(), "books reloaded from snapshot");
             }
             Err(error) => {
@@ -81,7 +83,10 @@ async fn serve(cfg: config::ArgusConfig) -> Result<(), Box<dyn std::error::Error
             }
         }
     } else {
-        let guard = state.books.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let guard = state
+            .books
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         backoffice::save_snapshot(&guard, &books_path)?;
         drop(guard);
         tracing::info!(path = %books_path.display(), "seeded books snapshot written");
@@ -89,9 +94,7 @@ async fn serve(cfg: config::ArgusConfig) -> Result<(), Box<dyn std::error::Error
 
     // JWT service when a secret is configured; otherwise dev header mode.
     if state.cfg.auth.jwt_secret.trim().is_empty() {
-        tracing::warn!(
-            "auth: auth.jwt_secret empty — dev header mode (x-argus-role trusted)"
-        );
+        tracing::warn!("auth: auth.jwt_secret empty — dev header mode (x-argus-role trusted)");
     } else {
         let config = tokenkit::service::JwtConfig {
             secret: state.cfg.auth.jwt_secret.clone(),
@@ -129,7 +132,7 @@ async fn serve(cfg: config::ArgusConfig) -> Result<(), Box<dyn std::error::Error
     tracing::info!(%addr, "argus listening");
 
     axum::serve(listener, app)
-        .with_graceful_shutdown(shutdown_signal())
+        .with_graceful_shutdown(shutdown_kit::shutdown_signal())
         .await?;
     Ok(())
 }
@@ -153,22 +156,27 @@ fn enabled_feeds(cfg: &ArgusConfig) -> Vec<FeedSpec> {
         });
     }
     specs.extend(timed_spec("usgs", f.usgs_enabled, f.usgs_interval_secs, 3));
-    specs.extend(timed_spec("eonet", f.eonet_enabled, f.eonet_interval_secs, 3));
+    specs.extend(timed_spec(
+        "eonet",
+        f.eonet_enabled,
+        f.eonet_interval_secs,
+        3,
+    ));
     specs.extend(timed_spec("swpc", f.swpc_enabled, f.swpc_interval_secs, 3));
     specs.extend(timed_spec("nvd", f.nvd_enabled, f.nvd_interval_secs, 3));
     specs.extend(timed_spec("news", f.news_enabled, f.news_interval_secs, 3));
-    specs.extend(timed_spec("firms", f.firms_enabled, f.firms_interval_secs, 3));
+    specs.extend(timed_spec(
+        "firms",
+        f.firms_enabled,
+        f.firms_interval_secs,
+        3,
+    ));
     specs
 }
 
 /// Timed-feed spec factory: `Degraded` budget is `multiplier * interval`
 /// with a 45 s floor.
-fn timed_spec(
-    name: &'static str,
-    enabled: bool,
-    secs: u64,
-    multiplier: u64,
-) -> Option<FeedSpec> {
+fn timed_spec(name: &'static str, enabled: bool, secs: u64, multiplier: u64) -> Option<FeedSpec> {
     if !enabled {
         return None;
     }
@@ -234,37 +242,33 @@ fn register_health_checks(state: &Arc<AppState>) {
         let st = Arc::clone(state);
         let name = spec.name;
         let budget_ms = i64::try_from(spec.budget.as_millis()).unwrap_or(i64::MAX);
-        state
-            .health
-            .add_check(format!("feed-{name}"), move || {
-                let st = Arc::clone(&st);
-                async move {
-                    let age = st.ms_since_ok(name, feedkit::now_ms());
-                    if age < budget_ms {
-                        Ok(HealthStatus::Healthy)
-                    } else {
-                        Ok(HealthStatus::Degraded)
-                    }
+        state.health.add_check(format!("feed-{name}"), move || {
+            let st = Arc::clone(&st);
+            async move {
+                let age = st.ms_since_ok(name, feedkit::now_ms());
+                if age < budget_ms {
+                    Ok(HealthStatus::Healthy)
+                } else {
+                    Ok(HealthStatus::Degraded)
                 }
-            });
+            }
+        });
     }
 
     if markets_ws_live(state) {
         let st = Arc::clone(state);
-        state
-            .health
-            .add_check("md-binance-ws", move || {
-                let st = Arc::clone(&st);
-                async move {
-                    // Crypto trades flow continuously; 90 s quiet = degraded.
-                    let age = st.ms_since_ok("binance-ws", feedkit::now_ms());
-                    if age < 90_000 {
-                        Ok(HealthStatus::Healthy)
-                    } else {
-                        Ok(HealthStatus::Degraded)
-                    }
+        state.health.add_check("md-binance-ws", move || {
+            let st = Arc::clone(&st);
+            async move {
+                // Crypto trades flow continuously; 90 s quiet = degraded.
+                let age = st.ms_since_ok("binance-ws", feedkit::now_ms());
+                if age < 90_000 {
+                    Ok(HealthStatus::Healthy)
+                } else {
+                    Ok(HealthStatus::Degraded)
                 }
-            });
+            }
+        });
     }
 }
 
@@ -322,28 +326,5 @@ fn spawn_markets(state: &Arc<AppState>) {
             source,
             Duration::from_secs(m.alpaca_interval_secs.max(5)),
         ));
-    }
-}
-
-/// Resolves on ctrl-C or SIGTERM.
-async fn shutdown_signal() {
-    let terminate = signal(SignalKind::terminate());
-    tokio::select! {
-        result = tokio::signal::ctrl_c() => {
-            if let Err(error) = result {
-                tracing::warn!(%error, "ctrl-C handler unavailable");
-            }
-        }
-        () = async {
-            match terminate {
-                Ok(mut stream) => {
-                    let _ = stream.recv().await;
-                }
-                Err(error) => {
-                    tracing::warn!(%error, "SIGTERM handler unavailable");
-                    std::future::pending::<()>().await;
-                }
-            }
-        } => {}
     }
 }

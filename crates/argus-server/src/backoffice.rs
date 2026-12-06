@@ -42,8 +42,16 @@ pub fn seed_ledger() -> Ledger {
     let mut ledger = Ledger::new();
     let accounts = [
         ("Assets:Cash:USD", "Cash (USD)", AccountType::Asset),
-        ("Assets:Exchange:USD", "Exchange balance (USD)", AccountType::Asset),
-        ("Equity:Capital:USD", "Capital introduced", AccountType::Equity),
+        (
+            "Assets:Exchange:USD",
+            "Exchange balance (USD)",
+            AccountType::Asset,
+        ),
+        (
+            "Equity:Capital:USD",
+            "Capital introduced",
+            AccountType::Equity,
+        ),
         ("Income:Trading:USD", "Trading P&L", AccountType::Revenue),
         ("Expenses:Fees:USD", "Fees", AccountType::Expense),
     ];
@@ -73,8 +81,8 @@ pub fn seed_ledger() -> Ledger {
         ),
     ];
     for (id, memo, debit, credit) in entries {
-        let entry = JournalEntry::draft(id, "2026-10-01", "2026-10", vec![debit, credit])
-            .with_memo(memo);
+        let entry =
+            JournalEntry::draft(id, "2026-10-01", "2026-10", vec![debit, credit]).with_memo(memo);
         let version = ledger.version();
         if let Err(error) = ledger.post(&entry, version) {
             tracing::error!(%error, entry = id, "seed entry failed to post");
@@ -85,11 +93,13 @@ pub fn seed_ledger() -> Ledger {
 
 fn currency(alpha: &str) -> Currency {
     // Static ISO table lookup; USD is the known-good fallback.
-    double_entry::money::currencies::by_alpha(alpha).copied().unwrap_or(Currency {
-        alpha: "USD",
-        numeric: "840",
-        minor_unit: Some(2),
-    })
+    double_entry::money::currencies::by_alpha(alpha)
+        .copied()
+        .unwrap_or(Currency {
+            alpha: "USD",
+            numeric: "840",
+            minor_unit: Some(2),
+        })
 }
 
 /// Venue price (f64) to base-currency minor units. Prices arrive as f64 by
@@ -234,8 +244,14 @@ pub fn post_manual(ledger: &mut Ledger, request: &ManualPost, now_ms: i64) -> Re
         iso_date(now_ms),
         iso_month(now_ms),
         vec![
-            Line::debit(request.debit_account.clone(), Amount::minor(request.amount_minor, usd)),
-            Line::credit(request.credit_account.clone(), Amount::minor(request.amount_minor, usd)),
+            Line::debit(
+                request.debit_account.clone(),
+                Amount::minor(request.amount_minor, usd),
+            ),
+            Line::credit(
+                request.credit_account.clone(),
+                Amount::minor(request.amount_minor, usd),
+            ),
         ],
     )
     .with_memo(request.memo.clone());
@@ -250,7 +266,11 @@ const CHART_OF_ACCOUNTS: [(&str, &str, AccountType); 5] = [
         "Exchange balance (USD)",
         AccountType::Asset,
     ),
-    ("Equity:Capital:USD", "Capital introduced", AccountType::Equity),
+    (
+        "Equity:Capital:USD",
+        "Capital introduced",
+        AccountType::Equity,
+    ),
     ("Income:Trading:USD", "Trading P&L", AccountType::Revenue),
     ("Expenses:Fees:USD", "Fees", AccountType::Expense),
 ];
@@ -337,8 +357,12 @@ pub fn reload(snapshot: &str) -> Result<Ledger, String> {
                 }
             })
             .collect();
-        let mut posted =
-            JournalEntry::draft(entry.id.clone(), entry.date.clone(), entry.period.clone(), lines);
+        let mut posted = JournalEntry::draft(
+            entry.id.clone(),
+            entry.date.clone(),
+            entry.period.clone(),
+            lines,
+        );
         if let Some(memo) = &entry.memo {
             posted = posted.with_memo(memo.clone());
         }
@@ -528,19 +552,19 @@ pub fn reconcile(
         proposals: proposals
             .iter()
             .map(|proposal| match proposal {
-                recon_kit::Proposal::Match(recon_kit::Match {
-                    line_id,
-                    entry_id,
-                }) => ReconProposal::Match {
-                    line_id: line_id.clone(),
-                    entry_id: entry_id.clone(),
-                },
-                recon_kit::Proposal::Ambiguous { line_id, candidates } => {
-                    ReconProposal::Ambiguous {
+                recon_kit::Proposal::Match(recon_kit::Match { line_id, entry_id }) => {
+                    ReconProposal::Match {
                         line_id: line_id.clone(),
-                        candidates: candidates.clone(),
+                        entry_id: entry_id.clone(),
                     }
                 }
+                recon_kit::Proposal::Ambiguous {
+                    line_id,
+                    candidates,
+                } => ReconProposal::Ambiguous {
+                    line_id: line_id.clone(),
+                    candidates: candidates.clone(),
+                },
             })
             .collect(),
         unmatched,

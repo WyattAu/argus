@@ -58,7 +58,9 @@ pub(crate) fn issue_token(
         exp: u64::try_from(feedkit::now_ms() / 1000 + ttl_secs.clamp(60, 86_400))
             .unwrap_or(u64::MAX),
     };
-    service.encode(&claims).map_err(|error| ServerError::Internal(error.to_string()))
+    service
+        .encode(&claims)
+        .map_err(|error| ServerError::Internal(error.to_string()))
 }
 
 /// An authenticated-for-read request principal.
@@ -108,7 +110,10 @@ impl FromRequestParts<Arc<AppState>> for Reader {
             if !role.has_at_least(&Role::Viewer) {
                 return Err((StatusCode::FORBIDDEN, "insufficient role").into_response());
             }
-            return Ok(Reader { user: claims.sub, role });
+            return Ok(Reader {
+                user: claims.sub,
+                role,
+            });
         }
 
         // Dev mode: headers are trusted; a startup warning says so.
@@ -125,9 +130,9 @@ impl FromRequestParts<Arc<AppState>> for Reader {
             .unwrap_or("viewer");
         let Some(role) = role_from_str(role_str) else {
             return Err((StatusCode::FORBIDDEN, "unknown role").into_response());
-        };        // Read surface: every role at or above Viewer passes. accessctl's
-        // Cedar-backed `authorize` is still private in 0.1.3 (dogfood note);
-        // the hierarchy check is the published path.
+        }; // Read surface: every role at or above Viewer passes. accessctl's
+           // Cedar-backed `authorize` is still private in 0.1.3 (dogfood note);
+           // the hierarchy check is the published path.
         if role.has_at_least(&Role::Viewer) {
             tracing::debug!(%user, role = ?role, "read authorized");
             Ok(Reader { user, role })

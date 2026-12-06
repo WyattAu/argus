@@ -52,7 +52,8 @@ impl AppState {
     /// Returns the tantivy error when the search index cannot start.
     pub fn new(cfg: ArgusConfig) -> tantivy::Result<Self> {
         let alert_rules = cfg.alerts.rules.clone();
-        let books_path = std::path::PathBuf::from(cfg.backoffice.data_dir.clone()).join("books.json");
+        let books_path =
+            std::path::PathBuf::from(cfg.backoffice.data_dir.clone()).join("books.json");
         Ok(Self {
             cfg,
             bus: EventBus::new(),

@@ -57,7 +57,11 @@ fn draw(frame: &mut Frame, state: &Arc<Mutex<TuiState>>) {
 
     let rects: Vec<Rect> = Layout::default()
         .direction(Direction::Vertical)
-        .constraints([Constraint::Length(3), Constraint::Min(8), Constraint::Length(1)])
+        .constraints([
+            Constraint::Length(3),
+            Constraint::Min(8),
+            Constraint::Length(1),
+        ])
         .split(frame.area())
         .to_vec();
     let (Some(&header_area), Some(&body_area), Some(&help_area)) =
@@ -67,10 +71,17 @@ fn draw(frame: &mut Frame, state: &Arc<Mutex<TuiState>>) {
     };
 
     let freshness = if guard.stale { "STALE" } else { "LIVE" };
-    let freshness_color = if guard.stale { Color::Yellow } else { Color::Green };
+    let freshness_color = if guard.stale {
+        Color::Yellow
+    } else {
+        Color::Green
+    };
     let header = Paragraph::new(Line::from(vec![
         Span::styled(" argus-tui ", Style::default().fg(Color::Green).bold()),
-        Span::styled(format!("● {freshness} "), Style::default().fg(freshness_color)),
+        Span::styled(
+            format!("● {freshness} "),
+            Style::default().fg(freshness_color),
+        ),
         Span::raw(guard.quote_lines()),
     ]))
     .block(Block::default().borders(Borders::ALL));
@@ -86,8 +97,11 @@ fn draw(frame: &mut Frame, state: &Arc<Mutex<TuiState>>) {
     };
 
     let observations: Vec<Line> = guard.observation_lines().iter().map(Line::raw).collect();
-    let obs_widget = Paragraph::new(observations)
-        .block(Block::default().borders(Borders::ALL).title(" world intel "));
+    let obs_widget = Paragraph::new(observations).block(
+        Block::default()
+            .borders(Borders::ALL)
+            .title(" world intel "),
+    );
     frame.render_widget(obs_widget, left_area);
 
     let alerts: Vec<Line> = guard
@@ -95,8 +109,8 @@ fn draw(frame: &mut Frame, state: &Arc<Mutex<TuiState>>) {
         .iter()
         .map(|line| Line::styled(line.clone(), Style::default().fg(Color::Yellow)))
         .collect();
-    let alert_widget = Paragraph::new(alerts)
-        .block(Block::default().borders(Borders::ALL).title(" alerts "));
+    let alert_widget =
+        Paragraph::new(alerts).block(Block::default().borders(Borders::ALL).title(" alerts "));
     frame.render_widget(alert_widget, right_area);
 
     let help = Paragraph::new(Line::from(Span::styled(

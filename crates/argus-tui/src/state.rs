@@ -71,7 +71,12 @@ impl TuiState {
                     .get("id")
                     .and_then(|v| v.as_str())
                     .unwrap_or_default();
-                push_front(&mut self.observation_lines, format!("[{kind}] {title}"), id, OBSERVATION_LINES);
+                push_front(
+                    &mut self.observation_lines,
+                    format!("[{kind}] {title}"),
+                    id,
+                    OBSERVATION_LINES,
+                );
             }
             Some("alert") => {
                 let rule = payload
@@ -100,7 +105,10 @@ impl TuiState {
     pub fn seed_observations(&mut self, data: &[serde_json::Value]) {
         let mut lines = Vec::new();
         for payload in data {
-            let kind = payload.get("kind").and_then(|v| v.as_str()).unwrap_or("event");
+            let kind = payload
+                .get("kind")
+                .and_then(|v| v.as_str())
+                .unwrap_or("event");
             let title = payload
                 .get("title")
                 .and_then(|v| v.as_str())

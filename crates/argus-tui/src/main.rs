@@ -13,9 +13,11 @@ use std::time::Duration;
 
 use clap::Parser;
 use ratatui::crossterm::execute;
-use ratatui::crossterm::terminal::{disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen};
+use ratatui::crossterm::terminal::{
+    disable_raw_mode, enable_raw_mode, EnterAlternateScreen, LeaveAlternateScreen,
+};
 use ratatui::Terminal;
-use tui_actions::{Action, Key, Keymap, KeyEvent as TuiKeyEvent, Mode};
+use tui_actions::{Action, Key, KeyEvent as TuiKeyEvent, Keymap, Mode};
 
 mod state;
 mod ui;

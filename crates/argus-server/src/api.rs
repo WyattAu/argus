@@ -2,7 +2,6 @@
 
 use std::sync::Arc;
 
-
 use api_types::ApiResponse;
 use axum::extract::{Path, Query, State};
 
@@ -42,7 +41,10 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/v1/provenance", get(provenance))
         .route("/api/v1/auth/token", post(mint_token))
         .route("/api/v1/backoffice/portfolio", get(backoffice_portfolio))
-        .route("/api/v1/backoffice/trial-balance", get(backoffice_trial_balance))
+        .route(
+            "/api/v1/backoffice/trial-balance",
+            get(backoffice_trial_balance),
+        )
         .route("/api/v1/backoffice/post", post(backoffice_post))
         .route("/api/v1/backoffice/reconcile", post(backoffice_reconcile))
         .with_state(state)
@@ -82,13 +84,8 @@ pub async fn backoffice_reconcile(
         .books
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let view = crate::backoffice::reconcile(
-        &ledger,
-        &statement,
-        "Assets:Cash:USD",
-        3,
-    )
-    .map_err(ServerError::BadRequest)?;
+    let view = crate::backoffice::reconcile(&ledger, &statement, "Assets:Cash:USD", 3)
+        .map_err(ServerError::BadRequest)?;
     Ok(Json(ApiResponse::success(view)))
 }
 
@@ -121,8 +118,14 @@ pub async fn backoffice_portfolio(
     }
     let limit = query.limit.unwrap_or(50).clamp(1, 200);
     let quotes = state.quotes_snapshot();
-    let holdings: Vec<crate::backoffice::Holding> =
-        state.cfg.backoffice.holdings.iter().take(limit).cloned().collect();
+    let holdings: Vec<crate::backoffice::Holding> = state
+        .cfg
+        .backoffice
+        .holdings
+        .iter()
+        .take(limit)
+        .cloned()
+        .collect();
     Ok(Json(ApiResponse::success(crate::backoffice::portfolio(
         &holdings,
         &quotes,
@@ -140,7 +143,10 @@ pub async fn backoffice_trial_balance(
     if !reader.role.has_at_least(&accessctl::Role::Viewer) {
         return Err(ServerError::Forbidden("insufficient role"));
     }
-    let ledger = state.books.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    let ledger = state
+        .books
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner);
     let report = report_kit::TrialBalance::from_ledger(&ledger, "9999-12-31");
     let rows: Vec<serde_json::Value> = report
         .rows_for(state.cfg.backoffice.base_currency.as_str())
@@ -196,7 +202,9 @@ pub async fn candles(
     Query(query): Query<CandlesQuery>,
 ) -> Json<ApiResponse<Vec<mdkit::Candle>>> {
     let limit = query.limit.unwrap_or(300).clamp(1, 600);
-    Json(ApiResponse::success(state.candles_for(&query.symbol, limit)))
+    Json(ApiResponse::success(
+        state.candles_for(&query.symbol, limit),
+    ))
 }
 
 /// Query for the entities endpoint.
@@ -224,7 +232,8 @@ pub async fn entities(
         Some("symbol") => Some(EntityKind::Symbol),
         Some(_) => {
             return Err(ServerError::NotFound("unknown kind"));
-        }    };
+        }
+    };
     let limit = query.limit.unwrap_or(100).clamp(1, 500);
     let guard = read_tolerant(&state.ontology);
     Ok(Json(ApiResponse::success(guard.entities(kind, limit))))
@@ -346,12 +355,7 @@ pub async fn mint_token(
     if crate::authz::role_from_str(&request.role).is_none() {
         return Err(ServerError::Forbidden("unknown role"));
     }
-    let token = crate::authz::issue_token(
-        &state,
-        &request.user,
-        &request.role,
-        request.ttl_secs,
-    )?;
+    let token = crate::authz::issue_token(&state, &request.user, &request.role, request.ttl_secs)?;
     Ok(Json(ApiResponse::success(serde_json::json!({
         "token": token,
         "token_type": "Bearer",

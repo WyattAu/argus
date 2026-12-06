@@ -60,10 +60,8 @@ async fn seed(base_url: &str, state: &Arc<Mutex<TuiState>>) {
     }
 }
 
-async fn stream_session<S>(
-    ws: tokio_tungstenite::WebSocketStream<S>,
-    state: &Arc<Mutex<TuiState>>,
-) where
+async fn stream_session<S>(ws: tokio_tungstenite::WebSocketStream<S>, state: &Arc<Mutex<TuiState>>)
+where
     S: tokio::io::AsyncRead + tokio::io::AsyncWrite + Unpin,
 {
     let (mut write, mut read) = ws.split();
