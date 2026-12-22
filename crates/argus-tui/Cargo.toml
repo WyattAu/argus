@@ -21,7 +21,6 @@ tui-actions.workspace = true
 ratatui.workspace = true
 crossterm.workspace = true
 tracing.workspace = true
-chrono = { version = "0.4", default-features = false, features = ["clock"] }
 
 [lints]
 workspace = true
