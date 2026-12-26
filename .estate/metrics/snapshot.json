@@ -1,0 +1,337 @@
+{
+  "data": {
+    "collected_at": "2026-12-26T13:03:32Z",
+    "commit": "3752862",
+    "families": {
+      "cargo": {
+        "data": {
+          "crate": "argus",
+          "downloads": 197,
+          "downloads_recent": 181,
+          "source": "https://crates.io/crates/argus",
+          "status": "ok",
+          "version_local": "0.1.0",
+          "version_published": "0.0.0",
+          "workspace_crates": 3
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.cargo",
+        "updated_at": "2026-12-26T13:03:26Z",
+        "ver": 1
+      },
+      "ci": {
+        "data": {
+          "last_failure": {
+            "at": "2026-12-22T12:46:08Z",
+            "workflow": "ci"
+          },
+          "pass_rate": 0.313,
+          "repo": "WyattAu/argus",
+          "runs_completed": 16,
+          "runs_success": 5,
+          "source": "https://github.com/WyattAu/argus/actions",
+          "status": "ok",
+          "window_days": 30
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.ci",
+        "updated_at": "2026-12-26T13:03:28Z",
+        "ver": 1
+      },
+      "code": {
+        "data": {
+          "edition": "2021",
+          "features": 0,
+          "files": 16,
+          "lines": 3183,
+          "msrv": "1.85",
+          "source": "source scan + Cargo.toml",
+          "status": "ok",
+          "unsafe_blocks": 2,
+          "unwrap_expect": 5
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.code",
+        "updated_at": "2026-12-26T13:03:31Z",
+        "ver": 1
+      },
+      "competitors": {
+        "data": {
+          "rows": [
+            {
+              "crate": "argus",
+              "direct_deps": 0,
+              "downloads": 197,
+              "github": "WyattAu/argus",
+              "license": null,
+              "msrv": "n/a",
+              "no_std_support": false,
+              "open_issues": 0,
+              "stars": 1,
+              "version": "0.0.0",
+              "wasm_support": false
+            }
+          ],
+          "set": [],
+          "source": "crates.io API + GitHub API + raw manifests",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.competitors",
+        "updated_at": "2026-12-26T13:03:32Z",
+        "ver": 1
+      },
+      "docs": {
+        "data": {
+          "by_kind": {},
+          "by_status": {},
+          "registered": 0,
+          "source": "front matter scan (doc-format v1)",
+          "status": "ok",
+          "unregistered": 3
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.docs",
+        "updated_at": "2026-12-26T13:03:32Z",
+        "ver": 1
+      },
+      "git": {
+        "data": {
+          "commits_90d": 25,
+          "contributors": 3,
+          "last_commit_age_days": 4,
+          "source": "git log/shortlog/tag",
+          "status": "ok",
+          "tags": 0
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.git",
+        "updated_at": "2026-12-26T13:03:32Z",
+        "ver": 1
+      },
+      "graph": {
+        "data": {
+          "deps_direct": 41,
+          "duplicate_crates": 28,
+          "duplicates": [
+            {
+              "crate": "base64",
+              "versions": 2
+            },
+            {
+              "crate": "bit-set",
+              "versions": 2
+            },
+            {
+              "crate": "bit-vec",
+              "versions": 2
+            },
+            {
+              "crate": "bitflags",
+              "versions": 2
+            },
+            {
+              "crate": "cpufeatures",
+              "versions": 2
+            },
+            {
+              "crate": "darling",
+              "versions": 2
+            },
+            {
+              "crate": "darling_core",
+              "versions": 2
+            },
+            {
+              "crate": "darling_macro",
+              "versions": 2
+            },
+            {
+              "crate": "fixedbitset",
+              "versions": 2
+            },
+            {
+              "crate": "foldhash",
+              "versions": 2
+            },
+            {
+              "crate": "getrandom",
+              "versions": 3
+            },
+            {
+              "crate": "hashbrown",
+              "versions": 4
+            },
+            {
+              "crate": "indexmap",
+              "versions": 2
+            },
+            {
+              "crate": "itertools",
+              "versions": 3
+            },
+            {
+              "crate": "nix",
+              "versions": 2
+            },
+            {
+              "crate": "ordered-float",
+              "versions": 2
+            },
+            {
+              "crate": "petgraph",
+              "versions": 2
+            },
+            {
+              "crate": "r-efi",
+              "versions": 2
+            },
+            {
+              "crate": "rand",
+              "versions": 3
+            },
+            {
+              "crate": "rand_chacha",
+              "versions": 2
+            }
+          ],
+          "lock_packages": 582,
+          "source": "Cargo.lock",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.graph",
+        "updated_at": "2026-12-26T13:03:32Z",
+        "ver": 1
+      },
+      "platform": {
+        "data": {
+          "async_runtime": "sync",
+          "ci_os_runners": 0,
+          "crate_type": [
+            "lib"
+          ],
+          "edition": "2021",
+          "msrv": "1.85",
+          "no_std": false,
+          "source": "Cargo.toml + source scan + CI config",
+          "status": "ok",
+          "wasm_ci_tested": false
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.platform",
+        "updated_at": "2026-12-26T13:03:31Z",
+        "ver": 1
+      },
+      "security": {
+        "data": {
+          "advisories": [
+            {
+              "id": "RUSTSEC-2026-0387",
+              "package": "crypto-bigint",
+              "title": "Multiple timing variability issues in operations intended to be constant-time"
+            },
+            {
+              "id": "RUSTSEC-2026-0620",
+              "package": "curve25519-dalek",
+              "title": "Scalar Multiplication Arithmetic Bug in AVX-512 Backend"
+            },
+            {
+              "id": "RUSTSEC-2023-0071",
+              "package": "rsa",
+              "title": "Marvin Attack: potential key recovery through timing sidechannels"
+            },
+            {
+              "id": "RUSTSEC-2026-0649",
+              "package": "serde_json",
+              "title": "Deserializing RawValue from Map skips JSON validation"
+            },
+            {
+              "id": "RUSTSEC-2026-0650",
+              "package": "serde_json",
+              "title": "Parsing Value from untrusted input can overflow stack"
+            },
+            {
+              "id": "RUSTSEC-2026-0659",
+              "package": "serde_json",
+              "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message"
+            },
+            {
+              "id": "RUSTSEC-2026-0592",
+              "package": "url",
+              "title": "Stack overflow in `Url::origin()` on nested `blob:` URLs"
+            }
+          ],
+          "advisories_open": 7,
+          "source": "cargo audit (argus)",
+          "status": "ok"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.security",
+        "updated_at": "2026-12-26T13:03:31Z",
+        "ver": 1
+      },
+      "size": {
+        "data": {
+          "dir": "/home/wyatt/dev/src/github.com/WyattAu/argus/target/release",
+          "status": "not-built"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.size",
+        "updated_at": "2026-12-26T13:03:32Z",
+        "ver": 1
+      }
+    },
+    "history": {},
+    "metrics": [
+      {
+        "label": "measured",
+        "name": "cargo.version.published",
+        "source": "https://crates.io/crates/argus",
+        "unit": "text",
+        "value": "0.0.0"
+      },
+      {
+        "label": "measured",
+        "name": "cargo.downloads",
+        "source": "https://crates.io/crates/argus",
+        "unit": "count",
+        "value": 197
+      },
+      {
+        "label": "measured",
+        "name": "workspace.crate_count",
+        "source": "cargo metadata",
+        "unit": "count",
+        "value": 3
+      },
+      {
+        "label": "measured",
+        "name": "ci.pass_rate.30d",
+        "source": "https://github.com/WyattAu/argus/actions",
+        "unit": "ratio",
+        "value": 0.313
+      },
+      {
+        "label": "measured",
+        "name": "ci.runs_completed.30d",
+        "source": "https://github.com/WyattAu/argus/actions",
+        "unit": "count",
+        "value": 16
+      },
+      {
+        "label": "measured",
+        "name": "security.advisories.open",
+        "source": "cargo audit",
+        "unit": "count",
+        "value": 7
+      }
+    ],
+    "repo": "argus",
+    "repo_slug": "WyattAu/argus"
+  },
+  "fmt": "estate.data",
+  "kind": "estate.metrics.snapshot",
+  "updated_at": "2026-12-26T13:03:32Z",
+  "ver": 1
+}
