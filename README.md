@@ -27,11 +27,26 @@ feedkit (USGS + sim) ──▶ eventbus-kit bus ──▶ ws-kit BroadcastHub �
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.0.0</td><td></td></tr>
-<tr><td>downloads</td><td>197</td><td></td></tr>
-<tr><td>crate_count</td><td>3</td><td></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>33.3 %</td><td></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>18</td><td></td></tr>
-<tr><td>security.advisories.open</td><td>7</td><td></td></tr>
+<tr><td>downloads</td><td>197</td><td><sub>=</sub></td></tr>
+<tr><td>crate_count</td><td>3</td><td><sub>=</sub></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>35.0 %</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>20</td><td><sub>↑</sub></td></tr>
+<tr><td>security.advisories.open</td><td>7</td><td><sub>=</sub></td></tr>
+<tr><td>bench.search-ingest.add-commit-10.p50</td><td>35.89850766666667</td><td></td></tr>
+<tr><td>bench.search-ingest.add-commit-10.p95</td><td>37.6577612</td><td></td></tr>
+<tr><td>bench.search-ingest.add-commit-10.p99</td><td>37.6577612</td><td></td></tr>
+<tr><td>bench.search-query.top10.100.p50</td><td>0.03974975720930233</td><td></td></tr>
+<tr><td>bench.search-query.top10.100.p95</td><td>0.04063960571428571</td><td></td></tr>
+<tr><td>bench.search-query.top10.100.p99</td><td>0.041615066666666665</td><td></td></tr>
+<tr><td>bench.search-query.top10.1000.p50</td><td>0.08507651363636363</td><td></td></tr>
+<tr><td>bench.search-query.top10.1000.p95</td><td>0.08785908333333332</td><td></td></tr>
+<tr><td>bench.search-query.top10.1000.p99</td><td>0.09006783333333333</td><td></td></tr>
+<tr><td>bench.search-query.top100.100.p50</td><td>0.07145376595744682</td><td></td></tr>
+<tr><td>bench.search-query.top100.100.p95</td><td>0.0725603696013289</td><td></td></tr>
+<tr><td>bench.search-query.top100.100.p99</td><td>0.07312601785714286</td><td></td></tr>
+<tr><td>bench.search-query.top100.1000.p50</td><td>0.2359037387755102</td><td></td></tr>
+<tr><td>bench.search-query.top100.1000.p95</td><td>0.2443917590909091</td><td></td></tr>
+<tr><td>bench.search-query.top100.1000.p99</td><td>0.24545443773584907</td><td></td></tr>
 </table>
 </td>
 <td valign="top">
@@ -51,6 +66,18 @@ feedkit (USGS + sim) ──▶ eventbus-kit bus ──▶ ws-kit BroadcastHub �
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
 | argus | 0.0.0 | 197 | 1 | 0 | n/a | 0 | false | false |
+</details>
+
+<details>
+<summary><b>Benchmarks</b> (p50 / p95 / p99, ms per iter)</summary>
+
+| Bench | p50 | p95 | p99 | p99.9 | mean | samples |
+|---|---|---|---|---|---|---|
+| search-ingest.add-commit-10 | 35.898508 | 37.657761 | 37.657761 | 37.657761 | 35.982993 | 10 |
+| search-query.top10.100 | 0.039750 | 0.040640 | 0.041615 | 0.041837 | 0.039882 | 100 |
+| search-query.top10.1000 | 0.085077 | 0.087859 | 0.090068 | 0.091096 | 0.085329 | 100 |
+| search-query.top100.100 | 0.071454 | 0.072560 | 0.073126 | 0.075114 | 0.071632 | 100 |
+| search-query.top100.1000 | 0.235904 | 0.244392 | 0.245454 | 0.245830 | 0.237231 | 100 |
 </details>
 
 <details>
