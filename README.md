@@ -29,8 +29,8 @@ feedkit (USGS + sim) ──▶ eventbus-kit bus ──▶ ws-kit BroadcastHub �
 <tr><td>cargo.version.published</td><td>0.0.0</td><td></td></tr>
 <tr><td>downloads</td><td>197</td><td></td></tr>
 <tr><td>crate_count</td><td>3</td><td></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>31.3 %</td><td></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>16</td><td></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>33.3 %</td><td></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>18</td><td></td></tr>
 <tr><td>security.advisories.open</td><td>7</td><td></td></tr>
 </table>
 </td>
