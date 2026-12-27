@@ -1,0 +1,10 @@
+# argus
+
+> <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) --> Generated 2026-12-09 from engineering-standards/estate.yml.
+
+- [Cargo.toml](Cargo.toml)
+- [PATTERN_ADOPTION.md](PATTERN_ADOPTION.md)
+- [argus.toml](argus.toml)
+- [crates](crates/)
+- [deny.toml](deny.toml)
+- [web](web/)
