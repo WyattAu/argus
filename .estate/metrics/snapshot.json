@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-26T21:21:49Z",
-    "commit": "6c7e5d3",
+    "collected_at": "2026-12-27T05:10:15Z",
+    "commit": "77eab67",
     "families": {
       "bench": {
         "data": {
@@ -62,7 +62,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       },
       "cargo": {
@@ -78,26 +78,26 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-26T21:21:44Z",
+        "updated_at": "2026-12-27T05:10:08Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-26T20:14:26Z",
+            "at": "2026-12-26T21:21:57Z",
             "workflow": "ci"
           },
-          "pass_rate": 0.35,
+          "pass_rate": 0.391,
           "repo": "WyattAu/argus",
-          "runs_completed": 20,
-          "runs_success": 7,
+          "runs_completed": 23,
+          "runs_success": 9,
           "source": "https://github.com/WyattAu/argus/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-26T21:21:45Z",
+        "updated_at": "2026-12-27T05:10:09Z",
         "ver": 1
       },
       "code": {
@@ -114,7 +114,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-26T21:21:47Z",
+        "updated_at": "2026-12-27T05:10:11Z",
         "ver": 1
       },
       "competitors": {
@@ -124,12 +124,10 @@
               "crate": "argus",
               "direct_deps": 0,
               "downloads": 197,
+              "gh_error": "gh: https://api.github.com/repos/WyattAu/argus: status code 403",
               "github": "WyattAu/argus",
-              "license": null,
               "msrv": "n/a",
               "no_std_support": false,
-              "open_issues": 0,
-              "stars": 1,
               "version": "0.0.0",
               "wasm_support": false
             }
@@ -140,7 +138,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       },
       "docs": {
@@ -154,12 +152,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 27,
+          "commits_90d": 29,
           "contributors": 3,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -168,7 +166,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       },
       "graph": {
@@ -263,7 +261,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       },
       "platform": {
@@ -282,7 +280,35 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-26T21:21:47Z",
+        "updated_at": "2026-12-27T05:10:11Z",
+        "ver": 1
+      },
+      "progress": {
+        "data": {
+          "files": 16,
+          "fixme": 0,
+          "hack": 0,
+          "lines": 3183,
+          "open_issues": 0,
+          "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+          "status": "ok",
+          "todo": 0
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.progress",
+        "updated_at": "2026-12-27T05:10:13Z",
+        "ver": 1
+      },
+      "secrets": {
+        "data": {
+          "findings": 0,
+          "source": "gitleaks detect over working tree",
+          "status": "ok",
+          "tool": "gitleaks"
+        },
+        "fmt": "estate.data",
+        "kind": "estate.metrics.secrets",
+        "updated_at": "2026-12-27T05:10:13Z",
         "ver": 1
       },
       "security": {
@@ -330,7 +356,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-26T21:21:47Z",
+        "updated_at": "2026-12-27T05:10:11Z",
         "ver": 1
       },
       "size": {
@@ -345,11 +371,161 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-26T21:21:48Z",
+        "updated_at": "2026-12-27T05:10:12Z",
         "ver": 1
       }
     },
     "history": {
+      "bench.search-ingest.add-commit-10.p50": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 35.89850766666667
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 35.89850766666667
+        }
+      ],
+      "bench.search-ingest.add-commit-10.p95": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 37.6577612
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 37.6577612
+        }
+      ],
+      "bench.search-ingest.add-commit-10.p99": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 37.6577612
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 37.6577612
+        }
+      ],
+      "bench.search-query.top10.100.p50": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.03974975720930233
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.03974975720930233
+        }
+      ],
+      "bench.search-query.top10.100.p95": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.04063960571428571
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.04063960571428571
+        }
+      ],
+      "bench.search-query.top10.100.p99": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.041615066666666665
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.041615066666666665
+        }
+      ],
+      "bench.search-query.top10.1000.p50": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.08507651363636363
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.08507651363636363
+        }
+      ],
+      "bench.search-query.top10.1000.p95": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.08785908333333332
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.08785908333333332
+        }
+      ],
+      "bench.search-query.top10.1000.p99": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.09006783333333333
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.09006783333333333
+        }
+      ],
+      "bench.search-query.top100.100.p50": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.07145376595744682
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.07145376595744682
+        }
+      ],
+      "bench.search-query.top100.100.p95": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.0725603696013289
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.0725603696013289
+        }
+      ],
+      "bench.search-query.top100.100.p99": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.07312601785714286
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.07312601785714286
+        }
+      ],
+      "bench.search-query.top100.1000.p50": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.2359037387755102
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.2359037387755102
+        }
+      ],
+      "bench.search-query.top100.1000.p95": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.2443917590909091
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.2443917590909091
+        }
+      ],
+      "bench.search-query.top100.1000.p99": [
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.24545443773584907
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.24545443773584907
+        }
+      ],
       "cargo.downloads": [
         {
           "ts": "2026-12-26T13:03:32Z",
@@ -357,6 +533,14 @@
         },
         {
           "ts": "2026-12-26T20:11:41Z",
+          "value": 197.0
+        },
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 197.0
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
           "value": 197.0
         }
       ],
@@ -368,6 +552,14 @@
         {
           "ts": "2026-12-26T20:11:41Z",
           "value": 0.333
+        },
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 0.35
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 0.364
         }
       ],
       "ci.runs_completed.30d": [
@@ -378,6 +570,14 @@
         {
           "ts": "2026-12-26T20:11:41Z",
           "value": 18.0
+        },
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 20.0
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 22.0
         }
       ],
       "security.advisories.open": [
@@ -388,6 +588,14 @@
         {
           "ts": "2026-12-26T20:11:41Z",
           "value": 7.0
+        },
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 7.0
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
+          "value": 7.0
         }
       ],
       "workspace.crate_count": [
@@ -397,6 +605,14 @@
         },
         {
           "ts": "2026-12-26T20:11:41Z",
+          "value": 3.0
+        },
+        {
+          "ts": "2026-12-26T21:21:49Z",
+          "value": 3.0
+        },
+        {
+          "ts": "2026-12-27T05:02:13Z",
           "value": 3.0
         }
       ]
@@ -428,14 +644,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "ratio",
-        "value": 0.35
+        "value": 0.391
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "count",
-        "value": 20
+        "value": 23
       },
       {
         "label": "measured",
@@ -443,6 +659,83 @@
         "source": "cargo audit",
         "unit": "count",
         "value": 7
+      },
+      {
+        "label": "measured",
+        "name": "code.lines",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 3183
+      },
+      {
+        "label": "measured",
+        "name": "code.files",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 16
+      },
+      {
+        "label": "measured",
+        "name": "code.unsafe_blocks",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "label": "measured",
+        "name": "code.unwraps",
+        "source": "source scan + Cargo.toml",
+        "unit": "count",
+        "value": 5
+      },
+      {
+        "label": "measured",
+        "name": "code.msrv",
+        "source": "Cargo.toml",
+        "unit": "text",
+        "value": "1.85"
+      },
+      {
+        "label": "measured",
+        "name": "graph.lock_packages",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 582
+      },
+      {
+        "label": "measured",
+        "name": "graph.deps_direct",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 41
+      },
+      {
+        "label": "measured",
+        "name": "graph.duplicate_crates",
+        "source": "Cargo.lock",
+        "unit": "count",
+        "value": 28
+      },
+      {
+        "label": "measured",
+        "name": "size.artifacts",
+        "source": "artifact stat (existing build output)",
+        "unit": "count",
+        "value": 4
+      },
+      {
+        "label": "measured",
+        "name": "size.total_bytes",
+        "source": "artifact stat (existing build output)",
+        "unit": "bytes",
+        "value": 20272752
+      },
+      {
+        "label": "measured",
+        "name": "size.largest_bytes",
+        "source": "artifact stat (existing build output)",
+        "unit": "bytes",
+        "value": 20272752
       },
       {
         "label": "measured",
@@ -548,6 +841,34 @@
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
         "value": 0.24545443773584907
+      },
+      {
+        "label": "measured",
+        "name": "progress.todo",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "progress.fixme",
+        "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "progress.open_issues",
+        "source": "GitHub open issues+PRs",
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "label": "measured",
+        "name": "security.secrets_found",
+        "source": "gitleaks detect",
+        "unit": "count",
+        "value": 0
       }
     ],
     "repo": "argus",
@@ -555,6 +876,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-26T21:21:49Z",
+  "updated_at": "2026-12-27T05:10:15Z",
   "ver": 1
 }
