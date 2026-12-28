@@ -7,6 +7,12 @@ all-features = true
 [advisories]
 version = 2
 yanked = "deny"
+ignore = [
+    # pin-utils unmaintained (not a vulnerability). Dev-only: via loom <-
+    # breaker (concurrency test scheduler). No safe upgrade available.
+    # TODO: drop when loom drops pin-utils.
+    "RUSTSEC-2026-0441",
+]
 
 [licenses]
 version = 2
