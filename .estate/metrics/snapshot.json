@@ -1,59 +1,59 @@
 {
   "data": {
-    "collected_at": "2026-12-28T05:01:10Z",
-    "commit": "869d001",
+    "collected_at": "2026-12-29T05:01:03Z",
+    "commit": "0b16a79",
     "families": {
       "bench": {
         "data": {
           "benches": [
             {
-              "mean_ms": 24.882360984021165,
+              "mean_ms": 35.282156275621695,
               "name": "search-ingest.add-commit-10",
-              "p50_ms": 23.689689166666668,
-              "p90_ms": 30.48215683333333,
-              "p95_ms": 35.57942159259259,
-              "p999_ms": 35.57942159259259,
-              "p99_ms": 35.57942159259259,
+              "p50_ms": 33.37057285714286,
+              "p90_ms": 41.14861204166667,
+              "p95_ms": 52.65675708333334,
+              "p999_ms": 52.65675708333334,
+              "p99_ms": 52.65675708333334,
               "samples": 10
             },
             {
-              "mean_ms": 0.029968911543637938,
+              "mean_ms": 0.038822106023552135,
               "name": "search-query.top10.100",
-              "p50_ms": 0.029863375985445723,
-              "p90_ms": 0.030130657952069716,
-              "p95_ms": 0.03022707773109244,
-              "p999_ms": 0.03331164705882353,
-              "p99_ms": 0.03323852084884587,
+              "p50_ms": 0.03853810537407797,
+              "p90_ms": 0.03919060069930069,
+              "p95_ms": 0.03980128870496592,
+              "p999_ms": 0.04497644939271255,
+              "p99_ms": 0.04488184220907298,
               "samples": 100
             },
             {
-              "mean_ms": 0.0664514596255683,
+              "mean_ms": 0.08337084952432218,
               "name": "search-query.top10.1000",
-              "p50_ms": 0.06631693925925926,
-              "p90_ms": 0.06668711604938272,
-              "p95_ms": 0.06699258624338625,
-              "p999_ms": 0.07213093333333333,
-              "p99_ms": 0.06892011785714286,
+              "p50_ms": 0.08278053333333334,
+              "p90_ms": 0.08401642486338798,
+              "p95_ms": 0.08512542777777778,
+              "p999_ms": 0.09768458333333332,
+              "p99_ms": 0.09567647872340426,
               "samples": 100
             },
             {
-              "mean_ms": 0.057891166908139856,
+              "mean_ms": 0.07149875002219001,
               "name": "search-query.top100.100",
-              "p50_ms": 0.057697618618618614,
-              "p90_ms": 0.05823122831050228,
-              "p95_ms": 0.058951183933933934,
-              "p999_ms": 0.06112477272727273,
-              "p99_ms": 0.06097472222222222,
+              "p50_ms": 0.07071021014492754,
+              "p90_ms": 0.07198013166666667,
+              "p95_ms": 0.07251982542955326,
+              "p999_ms": 0.11770673333333334,
+              "p99_ms": 0.08561336666666666,
               "samples": 100
             },
             {
-              "mean_ms": 0.1479819938948331,
+              "mean_ms": 0.18119002436863843,
               "name": "search-query.top100.1000",
-              "p50_ms": 0.14739066233766232,
-              "p90_ms": 0.14911649759229534,
-              "p95_ms": 0.1513640807453416,
-              "p999_ms": 0.15989155462184873,
-              "p99_ms": 0.15959926373626374,
+              "p50_ms": 0.1799708474178404,
+              "p90_ms": 0.18282582804232805,
+              "p95_ms": 0.18794879583333335,
+              "p999_ms": 0.2105025,
+              "p99_ms": 0.19675246212121217,
               "samples": 100
             }
           ],
@@ -62,14 +62,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "argus",
-          "downloads": 197,
-          "downloads_recent": 168,
+          "downloads": 198,
+          "downloads_recent": 157,
           "source": "https://crates.io/crates/argus",
           "status": "ok",
           "version_local": "0.1.0",
@@ -78,26 +78,26 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-28T05:01:03Z",
+        "updated_at": "2026-12-29T05:00:56Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-27T13:09:04Z",
+            "at": "2026-12-29T01:35:33Z",
             "workflow": "ci"
           },
-          "pass_rate": 0.432,
+          "pass_rate": 0.452,
           "repo": "WyattAu/argus",
-          "runs_completed": 37,
-          "runs_success": 16,
+          "runs_completed": 42,
+          "runs_success": 19,
           "source": "https://github.com/WyattAu/argus/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-28T05:01:05Z",
+        "updated_at": "2026-12-29T05:00:58Z",
         "ver": 1
       },
       "code": {
@@ -114,7 +114,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-28T05:01:06Z",
+        "updated_at": "2026-12-29T05:01:00Z",
         "ver": 1
       },
       "competitors": {
@@ -123,7 +123,7 @@
             {
               "crate": "argus",
               "direct_deps": 0,
-              "downloads": 197,
+              "downloads": 198,
               "github": "WyattAu/argus",
               "license": null,
               "msrv": "n/a",
@@ -140,7 +140,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "docs": {
@@ -154,12 +154,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 36,
+          "commits_90d": 39,
           "contributors": 4,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -168,7 +168,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "graph": {
@@ -263,7 +263,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "platform": {
@@ -282,7 +282,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-28T05:01:06Z",
+        "updated_at": "2026-12-29T05:01:00Z",
         "ver": 1
       },
       "progress": {
@@ -298,7 +298,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-28T05:01:08Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "secrets": {
@@ -310,7 +310,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-28T05:01:08Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       },
       "security": {
@@ -322,7 +322,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-28T05:01:06Z",
+        "updated_at": "2026-12-29T05:01:00Z",
         "ver": 1
       },
       "size": {
@@ -332,7 +332,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-28T05:01:07Z",
+        "updated_at": "2026-12-29T05:01:01Z",
         "ver": 1
       }
     },
@@ -1109,7 +1109,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/argus",
         "unit": "count",
-        "value": 197
+        "value": 198
       },
       {
         "label": "measured",
@@ -1123,14 +1123,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "ratio",
-        "value": 0.432
+        "value": 0.452
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "count",
-        "value": 37
+        "value": 42
       },
       {
         "label": "measured",
@@ -1200,105 +1200,105 @@
         "name": "bench.search-ingest.add-commit-10.p50",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 23.689689166666668
+        "value": 33.37057285714286
       },
       {
         "label": "measured",
         "name": "bench.search-ingest.add-commit-10.p95",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 35.57942159259259
+        "value": 52.65675708333334
       },
       {
         "label": "measured",
         "name": "bench.search-ingest.add-commit-10.p99",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 35.57942159259259
+        "value": 52.65675708333334
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.100.p50",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.029863375985445723
+        "value": 0.03853810537407797
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.100.p95",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.03022707773109244
+        "value": 0.03980128870496592
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.100.p99",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.03323852084884587
+        "value": 0.04488184220907298
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.1000.p50",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.06631693925925926
+        "value": 0.08278053333333334
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.1000.p95",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.06699258624338625
+        "value": 0.08512542777777778
       },
       {
         "label": "measured",
         "name": "bench.search-query.top10.1000.p99",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.06892011785714286
+        "value": 0.09567647872340426
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.100.p50",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.057697618618618614
+        "value": 0.07071021014492754
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.100.p95",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.058951183933933934
+        "value": 0.07251982542955326
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.100.p99",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.06097472222222222
+        "value": 0.08561336666666666
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.1000.p50",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.14739066233766232
+        "value": 0.1799708474178404
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.1000.p95",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.1513640807453416
+        "value": 0.18794879583333335
       },
       {
         "label": "measured",
         "name": "bench.search-query.top100.1000.p99",
         "source": "criterion samples.json (nearest-rank percentiles over per-iteration latencies)",
         "unit": "millis",
-        "value": 0.15959926373626374
+        "value": 0.19675246212121217
       },
       {
         "label": "measured",
@@ -1334,6 +1334,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-28T05:01:10Z",
+  "updated_at": "2026-12-29T05:01:03Z",
   "ver": 1
 }
