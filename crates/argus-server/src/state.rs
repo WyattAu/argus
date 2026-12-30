@@ -31,6 +31,8 @@ pub struct AppState {
     pub jwt: Option<tokenkit::service::JwtService>,
     /// Alert-rule engine (cooldown state inside).
     pub alerts_engine: Mutex<alertkit::Engine>,
+    /// Request-latency capture backing the committed SLO read side.
+    pub latency: crate::latency::Latency,
     /// Telegram sink when credentials are configured.
     pub telegram: Option<Arc<alertkit::TelegramSink>>,
     /// Double-entry books (back-office).
@@ -63,6 +65,7 @@ impl AppState {
             search: SearchIndex::new()?,
             jwt: None,
             alerts_engine: Mutex::new(alertkit::Engine::new(alert_rules)),
+            latency: crate::latency::Latency::new(),
             telegram: None,
             books: Mutex::new(crate::backoffice::seed_ledger()),
             books_path,

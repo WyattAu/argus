@@ -183,6 +183,9 @@ dependencies = [
  "http",
  "http-error",
  "marketdata-kit",
+ "obs-sample",
+ "obs-slo",
+ "obs-window",
  "ontokit",
  "recon-kit",
  "report-kit",
@@ -1198,6 +1201,15 @@ name = "downcast-rs"
 version = "2.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "117240f60069e65410b3ae1bb213295bd828f707b5bec6596a1afc8793ce0cbc"
+
+[[package]]
+name = "ds-ring"
+version = "0.2.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e0106e13ce5e6a040e6aa39fe7a7f44a7073198b1f373a0cb499e3c9fefda71b"
+dependencies = [
+ "loom",
+]
 
 [[package]]
 name = "dunce"
@@ -2667,6 +2679,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "obs-sample"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2d7103bb23ac23a4a9ff9887916db30137986c8f6345ddd3941e01da478f39dc"
+dependencies = [
+ "ds-ring",
+ "percentile-kit",
+]
+
+[[package]]
+name = "obs-slo"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b33fad0ab90992f8f548b5f0fab1f8cfdb0f6ab32485193acd5149c3cfb6fb37"
+dependencies = [
+ "obs-sample",
+ "obs-window",
+]
+
+[[package]]
+name = "obs-window"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ce75f41f4c1a9af4f7633cfb0d1b1d517ff365da701a39c21bbb4ebcdabbdae"
+dependencies = [
+ "obs-sample",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2816,6 +2857,12 @@ name = "percent-encoding"
 version = "2.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+
+[[package]]
+name = "percentile-kit"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8e7282305bdca90ee9fbd006c2c9feaba674937f8ed6700e8ccb8bb20c8ad53f"
 
 [[package]]
 name = "pest"

@@ -7,6 +7,7 @@ mod backoffice;
 mod config;
 mod error;
 mod feeds;
+mod latency;
 mod search;
 mod state;
 mod ws;

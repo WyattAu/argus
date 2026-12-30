@@ -39,6 +39,7 @@ pub fn router(state: Arc<AppState>) -> Router {
         .route("/api/v1/entities/{id}/neighbors", get(neighbors))
         .route("/api/v1/search", get(search))
         .route("/api/v1/provenance", get(provenance))
+        .route("/api/v1/slo", get(slo))
         .route("/api/v1/auth/token", post(mint_token))
         .route("/api/v1/backoffice/portfolio", get(backoffice_portfolio))
         .route(
@@ -47,8 +48,21 @@ pub fn router(state: Arc<AppState>) -> Router {
         )
         .route("/api/v1/backoffice/post", post(backoffice_post))
         .route("/api/v1/backoffice/reconcile", post(backoffice_reconcile))
+        // Dispatch-site latency capture (obs plane): every /api request
+        // records its handler time; the SLO read side reads the ring.
+        .layer(axum::middleware::from_fn_with_state(
+            Arc::clone(&state),
+            crate::latency::record,
+        ))
         .with_state(state)
         .merge(health)
+}
+
+/// `GET /api/v1/slo` — the committed request-latency SLO read side:
+/// per-minute budget state and burn rates over the captured ring.
+#[tracing::instrument(skip(state))]
+pub async fn slo(State(state): State<Arc<AppState>>) -> Json<ApiResponse<serde_json::Value>> {
+    Json(ApiResponse::success(state.latency.slo_report()))
 }
 
 /// `GET /api/v1/observations` — recent world observations, newest first.

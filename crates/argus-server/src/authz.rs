@@ -93,6 +93,10 @@ pub(crate) fn role_from_str(value: &str) -> Option<Role> {
 impl FromRequestParts<Arc<AppState>> for Reader {
     type Rejection = Response;
 
+    // The trait mandates `async fn`; the body is synchronous header/claims
+    // inspection with no await point, so `unused_async_trait_impl` is a
+    // false positive here, not a missing optimization.
+    #[allow(clippy::unused_async_trait_impl)]
     async fn from_request_parts(
         parts: &mut Parts,
         state: &Arc<AppState>,

@@ -12,6 +12,12 @@ ignore = [
     # breaker (concurrency test scheduler). No safe upgrade available.
     # TODO: drop when loom drops pin-utils.
     "RUSTSEC-2026-0441",
+    # chrono unmaintained (not a vulnerability). Transitive: via tokenkit
+    # (JWT claims timestamps). No safe upgrade available until tokenkit
+    # migrates; the advisory carries no code-path risk here (timestamps
+    # are parsed, never formatted from user input).
+    # TODO: drop when tokenkit drops chrono.
+    "RUSTSEC-2026-0543",
 ]
 
 [licenses]
