@@ -27,20 +27,20 @@ feedkit (USGS + sim) ──▶ eventbus-kit bus ──▶ ws-kit BroadcastHub �
 <table>
 <tr><th>metric</th><th>value</th><th>Δ</th></tr>
 <tr><td>cargo.version.published</td><td>0.0.0</td><td></td></tr>
-<tr><td>downloads</td><td>200</td><td><sub>↑</sub></td></tr>
+<tr><td>downloads</td><td>201</td><td><sub>↑</sub></td></tr>
 <tr><td>crate_count</td><td>3</td><td><sub>=</sub></td></tr>
-<tr><td>ci.pass_rate.30d</td><td>45.2 %</td><td><sub>↑</sub></td></tr>
-<tr><td>ci.runs_completed.30d</td><td>42</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.pass_rate.30d</td><td>45.5 %</td><td><sub>↑</sub></td></tr>
+<tr><td>ci.runs_completed.30d</td><td>44</td><td><sub>↑</sub></td></tr>
 <tr><td>security.advisories.open</td><td>0</td><td><sub>=</sub></td></tr>
 <tr><td>advisories vulns</td><td>0</td><td></td></tr>
 <tr><td>advisories warnings</td><td>2</td><td></td></tr>
-<tr><td>code.lines</td><td>3,194</td><td><sub>=</sub></td></tr>
-<tr><td>code.files</td><td>16</td><td><sub>=</sub></td></tr>
+<tr><td>code.lines</td><td>3,476</td><td><sub>=</sub></td></tr>
+<tr><td>code.files</td><td>17</td><td><sub>=</sub></td></tr>
 <tr><td>code.unsafe_blocks</td><td>2</td><td><sub>=</sub></td></tr>
 <tr><td>code.unwraps</td><td>5</td><td><sub>=</sub></td></tr>
 <tr><td>code.msrv</td><td>1.85</td><td></td></tr>
-<tr><td>graph.lock_packages</td><td>554</td><td><sub>=</sub></td></tr>
-<tr><td>graph.deps_direct</td><td>42</td><td><sub>=</sub></td></tr>
+<tr><td>graph.lock_packages</td><td>559</td><td><sub>=</sub></td></tr>
+<tr><td>graph.deps_direct</td><td>45</td><td><sub>=</sub></td></tr>
 <tr><td>graph.duplicate_crates</td><td>28</td><td><sub>=</sub></td></tr>
 <tr><td>bench.search-ingest.add-commit-10.p50</td><td>33.37057285714286</td><td><sub>↓</sub></td></tr>
 <tr><td>bench.search-ingest.add-commit-10.p95</td><td>52.65675708333334</td><td><sub>↑</sub></td></tr>
@@ -79,7 +79,7 @@ feedkit (USGS + sim) ──▶ eventbus-kit bus ──▶ ws-kit BroadcastHub �
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| argus | 0.0.0 | 200 | 1 | 0 | n/a | 0 | false | false |
+| argus | 0.0.0 | 201 | 1 | 0 | n/a | 0 | false | false |
 </details>
 
 ```mermaid
@@ -116,7 +116,7 @@ xychart-beta
 
 | Crate | Version | Downloads | Stars | Issues | MSRV | Deps | wasm | no_std |
 |---|---|---|---|---|---|---|---|---|
-| argus | 0.0.0 | 200 | 1 | 0 | n/a | 0 | false | false |
+| argus | 0.0.0 | 201 | 1 | 0 | n/a | 0 | false | false |
 </details>
 <!-- estate-metrics managed: end -->
 

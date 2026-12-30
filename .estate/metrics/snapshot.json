@@ -1,7 +1,7 @@
 {
   "data": {
-    "collected_at": "2026-12-30T05:02:58Z",
-    "commit": "c3eb269",
+    "collected_at": "2026-12-30T18:47:06Z",
+    "commit": "1c3e770",
     "families": {
       "bench": {
         "data": {
@@ -62,14 +62,14 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.bench",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "cargo": {
         "data": {
           "crate": "argus",
-          "downloads": 200,
-          "downloads_recent": 142,
+          "downloads": 201,
+          "downloads_recent": 143,
           "source": "https://crates.io/crates/argus",
           "status": "ok",
           "version_local": "0.1.0",
@@ -78,34 +78,34 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.cargo",
-        "updated_at": "2026-12-30T05:02:49Z",
+        "updated_at": "2026-12-30T18:46:59Z",
         "ver": 1
       },
       "ci": {
         "data": {
           "last_failure": {
-            "at": "2026-12-29T01:35:33Z",
+            "at": "2026-12-30T07:03:28Z",
             "workflow": "ci"
           },
-          "pass_rate": 0.452,
+          "pass_rate": 0.455,
           "repo": "WyattAu/argus",
-          "runs_completed": 42,
-          "runs_success": 19,
+          "runs_completed": 44,
+          "runs_success": 20,
           "source": "https://github.com/WyattAu/argus/actions",
           "status": "ok",
           "window_days": 30
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.ci",
-        "updated_at": "2026-12-30T05:02:51Z",
+        "updated_at": "2026-12-30T18:47:01Z",
         "ver": 1
       },
       "code": {
         "data": {
           "edition": "2021",
           "features": 0,
-          "files": 16,
-          "lines": 3194,
+          "files": 17,
+          "lines": 3476,
           "msrv": "1.85",
           "source": "source scan + Cargo.toml",
           "status": "ok",
@@ -114,7 +114,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.code",
-        "updated_at": "2026-12-30T05:02:54Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "competitors": {
@@ -123,7 +123,7 @@
             {
               "crate": "argus",
               "direct_deps": 0,
-              "downloads": 200,
+              "downloads": 201,
               "github": "WyattAu/argus",
               "license": null,
               "msrv": "n/a",
@@ -140,7 +140,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.competitors",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "docs": {
@@ -154,12 +154,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.docs",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "git": {
         "data": {
-          "commits_90d": 41,
+          "commits_90d": 43,
           "contributors": 4,
           "last_commit_age_days": 0,
           "source": "git log/shortlog/tag",
@@ -168,12 +168,12 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.git",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "graph": {
         "data": {
-          "deps_direct": 42,
+          "deps_direct": 45,
           "duplicate_crates": 28,
           "duplicates": [
             {
@@ -257,13 +257,13 @@
               "versions": 3
             }
           ],
-          "lock_packages": 554,
+          "lock_packages": 559,
           "source": "Cargo.lock",
           "status": "ok"
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.graph",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "platform": {
@@ -282,15 +282,15 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.platform",
-        "updated_at": "2026-12-30T05:02:54Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "progress": {
         "data": {
-          "files": 16,
+          "files": 17,
           "fixme": 0,
           "hack": 0,
-          "lines": 3194,
+          "lines": 3476,
           "open_issues": 0,
           "source": "source scan (raw word counts incl. tests) + GitHub open issues+PRs",
           "status": "ok",
@@ -298,7 +298,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.progress",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:04Z",
         "ver": 1
       },
       "secrets": {
@@ -310,7 +310,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.secrets",
-        "updated_at": "2026-12-30T05:02:56Z",
+        "updated_at": "2026-12-30T18:47:04Z",
         "ver": 1
       },
       "security": {
@@ -324,7 +324,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.security",
-        "updated_at": "2026-12-30T05:02:53Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       },
       "size": {
@@ -334,7 +334,7 @@
         },
         "fmt": "estate.data",
         "kind": "estate.metrics.size",
-        "updated_at": "2026-12-30T05:02:55Z",
+        "updated_at": "2026-12-30T18:47:03Z",
         "ver": 1
       }
     },
@@ -1235,7 +1235,7 @@
         "name": "cargo.downloads",
         "source": "https://crates.io/crates/argus",
         "unit": "count",
-        "value": 200
+        "value": 201
       },
       {
         "label": "measured",
@@ -1249,14 +1249,14 @@
         "name": "ci.pass_rate.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "ratio",
-        "value": 0.452
+        "value": 0.455
       },
       {
         "label": "measured",
         "name": "ci.runs_completed.30d",
         "source": "https://github.com/WyattAu/argus/actions",
         "unit": "count",
-        "value": 42
+        "value": 44
       },
       {
         "label": "measured",
@@ -1284,14 +1284,14 @@
         "name": "code.lines",
         "source": "source scan + Cargo.toml",
         "unit": "count",
-        "value": 3194
+        "value": 3476
       },
       {
         "label": "measured",
         "name": "code.files",
         "source": "source scan + Cargo.toml",
         "unit": "count",
-        "value": 16
+        "value": 17
       },
       {
         "label": "measured",
@@ -1319,14 +1319,14 @@
         "name": "graph.lock_packages",
         "source": "Cargo.lock",
         "unit": "count",
-        "value": 554
+        "value": 559
       },
       {
         "label": "measured",
         "name": "graph.deps_direct",
         "source": "Cargo.lock",
         "unit": "count",
-        "value": 42
+        "value": 45
       },
       {
         "label": "measured",
@@ -1474,6 +1474,6 @@
   },
   "fmt": "estate.data",
   "kind": "estate.metrics.snapshot",
-  "updated_at": "2026-12-30T05:02:58Z",
+  "updated_at": "2026-12-30T18:47:06Z",
   "ver": 1
 }
