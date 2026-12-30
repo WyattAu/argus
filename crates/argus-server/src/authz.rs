@@ -15,11 +15,17 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use serde::{Deserialize, Serialize};
 use tokenkit::extractors::extract_bearer_token;
+use units::time;
 
 use crate::error::ServerError;
 use crate::state::AppState;
 
 const USER_HEADER: HeaderName = HeaderName::from_static("x-argus-user");
+/// Maximum minted-token lifetime: one civil day. The kit const is `u64`;
+/// the TTL domain here is `i64` (serde request contract) — the cast is
+/// exact, the value fits trivially.
+#[allow(clippy::cast_possible_wrap)]
+pub(crate) const MAX_TTL_SECS: i64 = time::SECS_PER_DAY as i64;
 const ROLE_HEADER: HeaderName = HeaderName::from_static("x-argus-role");
 
 /// JWT claims for argus tokens (minted by `/api/v1/auth/token`).
@@ -55,7 +61,7 @@ pub(crate) fn issue_token(
         sub: user.to_string(),
         role: role.to_string(),
         iss: state.cfg.auth.issuer.clone(),
-        exp: u64::try_from(feedkit::now_ms() / 1000 + ttl_secs.clamp(60, 86_400))
+        exp: u64::try_from(feedkit::now_ms() / 1000 + ttl_secs.clamp(60, MAX_TTL_SECS))
             .unwrap_or(u64::MAX),
     };
     service

@@ -14,6 +14,7 @@ use double_entry::money::{Amount, Currency};
 use double_entry::{Account, AccountType, JournalEntry, Ledger, Line};
 use fx_kit::Rate;
 use serde::Serialize;
+use units::time;
 use vat_rules::TieMode;
 
 /// Base currency for the books and portfolio.
@@ -24,6 +25,10 @@ const USDT_USD_RATE: &str = "1.0";
 const MICROS: i64 = 1_000_000;
 /// Minor units per whole unit for 2-decimal currencies (float helper).
 const MINOR_SCALE_F: f64 = 100.0;
+/// One civil day in epoch milliseconds: kit consts (`u64`) restated in
+/// this `i64` epoch-milli domain — the cast is exact, the product fits.
+#[allow(clippy::cast_possible_wrap)]
+const MSECS_PER_DAY: i64 = (time::SECS_PER_DAY * time::MILLIS_PER_SECOND) as i64;
 
 /// One portfolio position from config.
 #[derive(Debug, Clone, serde::Deserialize)]
@@ -123,7 +128,7 @@ fn qty_display(qty_micros: i64) -> f64 {
 
 fn iso_date(now_ms: i64) -> String {
     // Civil-from-days (Hinnant). Valid for the platform's lifetime.
-    let days = now_ms.div_euclid(86_400_000);
+    let days = now_ms.div_euclid(MSECS_PER_DAY);
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let doe = z.rem_euclid(146_097);

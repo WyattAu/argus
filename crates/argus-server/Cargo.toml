@@ -33,6 +33,7 @@ config-kit.workspace = true
 telemetry-init.workspace = true
 api-types.workspace = true
 http-error.workspace = true
+units-kit.workspace = true
 axum.workspace = true
 tokio.workspace = true
 shutdown-kit.workspace = true

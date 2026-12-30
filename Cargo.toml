@@ -47,6 +47,7 @@ fx-kit = "0.1"
 vat-rules = "0.1"
 recon-kit = "0.1"
 statement-ofx = "0.1"
+units-kit = "0.2"
 
 # External.
 axum = { version = "0.8", features = ["ws"] }

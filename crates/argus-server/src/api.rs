@@ -359,6 +359,6 @@ pub async fn mint_token(
     Ok(Json(ApiResponse::success(serde_json::json!({
         "token": token,
         "token_type": "Bearer",
-        "expires_in": request.ttl_secs.clamp(60, 86_400),
+        "expires_in": request.ttl_secs.clamp(60, crate::authz::MAX_TTL_SECS),
     }))))
 }
